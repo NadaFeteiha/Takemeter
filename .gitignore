@@ -1,0 +1,20 @@
+# Secrets — never commit your API key
+.env
+
+# Python / Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# Local model output from the fine-tuning notebook (large; regenerated on Colab)
+takemeter-model/
+_smoke/
+
+# Local-only google.colab shim that lets the notebook run off-Colab
+google/
+
+# OS noise
+.DS_Store
+
+# NOTE: the following ARE committed on purpose (do not ignore them):
+#   reviews_raw.csv, evaluation_results.json, confusion_matrix.png

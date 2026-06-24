@@ -1,0 +1,19 @@
+{
+  "baseline_accuracy": 0.6585,
+  "finetuned_accuracy": 0.6341,
+  "improvement": -0.0244,
+  "test_set_size": 41,
+  "label_map": {
+    "analysis": 0,
+    "hot_take": 1,
+    "reaction": 2
+  },
+  "model": "distilbert-base-uncased",
+  "hyperparameters": {
+    "epochs": 8,
+    "learning_rate": 3e-05,
+    "batch_size": 16,
+    "max_length": 256,
+    "class_weighted_loss": false
+  }
+}

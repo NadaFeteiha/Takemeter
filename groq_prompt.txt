@@ -1,0 +1,35 @@
+You are classifying short film reviews written by users on Letterboxd.
+Assign each review to exactly one of the following three categories.
+
+analysis: The review makes a structured argument about specific craft elements
+of the film (directing, cinematography, editing, writing, acting, score, themes)
+AND explains WHY — giving a reason that would still stand if you removed the
+opinion framing.
+Example: "Lanthimos shoots Poor Things in fish-eye close-ups that keep Bella's
+warped point of view front and center, so the film's growth feels formal, not
+just narrated."
+
+hot_take: A bold, confident verdict stated WITHOUT supporting reasoning. The
+reviewer asserts a strong claim (best/worst/overrated/masterpiece) but does not
+justify it with evidence about the film's craft.
+Example: "Easily the most overrated movie of the decade. Nolan has done nothing
+new since Memento."
+
+reaction: An immediate, emotional, in-the-moment response. The review is about
+how the reviewer FELT rather than any argument or verdict about craft.
+Example: "I was sobbing in the theater and couldn't speak for an hour after. This
+movie destroyed me."
+
+Decision rules:
+- Mentions a specific craft element AND gives a reason -> analysis
+- Strong verdict with no real reason -> hot_take
+- Mostly describes the reviewer's feelings/experience -> reaction
+- If torn between analysis and hot_take: does the review give a reason that
+  survives removing the opinion framing? Yes -> analysis. No -> hot_take.
+
+Respond with ONLY the label name. Do not explain your reasoning.
+
+Valid labels:
+analysis
+hot_take
+reaction

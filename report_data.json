@@ -1,0 +1,248 @@
+{
+  "results": {
+    "baseline_accuracy": 0.6585,
+    "finetuned_accuracy": 0.6341,
+    "improvement": -0.0244,
+    "test_set_size": 41,
+    "label_map": {
+      "analysis": 0,
+      "hot_take": 1,
+      "reaction": 2
+    },
+    "model": "distilbert-base-uncased",
+    "hyperparameters": {
+      "epochs": 8,
+      "learning_rate": 3e-05,
+      "batch_size": 16,
+      "max_length": 256,
+      "class_weighted_loss": false
+    }
+  },
+  "ft_report": {
+    "analysis": {
+      "precision": 0.75,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.7058823529411765,
+      "support": 9.0
+    },
+    "hot_take": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 11.0
+    },
+    "reaction": {
+      "precision": 0.6060606060606061,
+      "recall": 0.9523809523809523,
+      "f1-score": 0.7407407407407407,
+      "support": 21.0
+    },
+    "accuracy": 0.6341463414634146,
+    "macro avg": {
+      "precision": 0.452020202020202,
+      "recall": 0.5396825396825397,
+      "f1-score": 0.4822076978939724,
+      "support": 41.0
+    },
+    "weighted avg": {
+      "precision": 0.4750554323725055,
+      "recall": 0.6341463414634146,
+      "f1-score": 0.534353578829906,
+      "support": 41.0
+    }
+  },
+  "bl_report": {
+    "analysis": {
+      "precision": 1.0,
+      "recall": 0.3333333333333333,
+      "f1-score": 0.5,
+      "support": 9.0
+    },
+    "hot_take": {
+      "precision": 0.625,
+      "recall": 0.45454545454545453,
+      "f1-score": 0.5263157894736842,
+      "support": 11.0
+    },
+    "reaction": {
+      "precision": 0.6333333333333333,
+      "recall": 0.9047619047619048,
+      "f1-score": 0.7450980392156863,
+      "support": 21.0
+    },
+    "accuracy": 0.6585365853658537,
+    "macro avg": {
+      "precision": 0.7527777777777778,
+      "recall": 0.5642135642135643,
+      "f1-score": 0.5904712762297901,
+      "support": 41.0
+    },
+    "weighted avg": {
+      "precision": 0.7115853658536585,
+      "recall": 0.6585365853658537,
+      "f1-score": 0.6325983538473157,
+      "support": 41.0
+    }
+  },
+  "confusion_matrix": [
+    [
+      6,
+      0,
+      3
+    ],
+    [
+      1,
+      0,
+      10
+    ],
+    [
+      1,
+      0,
+      20
+    ]
+  ],
+  "labels": [
+    "analysis",
+    "hot_take",
+    "reaction"
+  ],
+  "wrong": [
+    {
+      "text": "6 stars. i felt like i was watching a documentary the entire time. everything felt so real",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7644608616828918
+    },
+    {
+      "text": "Oh no the crazy psychic girl with limited self sufficiency has to fuck the vampire for him to die!!! Bleh. Just started missing the mark about halfway thru for me - might've just been better as a Dracula movie. Need a Quincy Jones up in there xxx Movie *looked* really good tho and the costumes were very exciting. Love da creeping hands.",
+      "true": "analysis",
+      "pred": "reaction",
+      "conf": 0.8059408664703369
+    },
+    {
+      "text": "What an incredible film that was failed by the academy, Lily Gladstone deserved that Oscar and that\u2019s all I\u2019ll say on the matter",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.4030822813510895
+    },
+    {
+      "text": "SILENCE! I am reminded why dune 3 is my most anticipated film this year, maybe even all time. Dune just immerses you in this complex world. Every character is super well written, the cinematography is stunning, the dialogue is incredible, I could go on about how perfect this movie is. I think that \u00a0if dune part 3 lives up to the hype Denis Villeneuve will have proved himself to be a top 10 director of all time.",
+      "true": "hot_take",
+      "pred": "analysis",
+      "conf": 0.4714076817035675
+    },
+    {
+      "text": "The worst person you know just conducted a great piece.",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.6648432612419128
+    },
+    {
+      "text": "Its strange how many ppl believe peace arrives once the answer is found. But sometimes, peace begins the moment u stop chasing it.",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7640230655670166
+    },
+    {
+      "text": "I read the news and I came here RUNNING. Oh to be scolded by none other than miss Cate Blanchett herself infront of class.. mmmfghmm\u2026 sorry WE MUST STAY FOCUSED. Impeccable film, and to double down on my first review; Yes it was definitely rewarding to rewatch! Hell of a performance, I mean every single line delivery is a masterclass. By far the best execution of a fall-from-grace story.",
+      "true": "reaction",
+      "pred": "analysis",
+      "conf": 0.5580022931098938
+    },
+    {
+      "text": "so hot and sweaty man honestly. if you haven\u2019t seen this movie you haven\u2019t seen a movie like this movie. could be my favourite movie of the decade. do yourself a massive favour and listen to the boys noize mix of this soundtrack. started playing rockstar table tennis recently which has an unreal electronic soundtrack that kicks in when you do big rallies. crazy of me to think that luca guadagnino has been exposed to this? crazy of me to\u2026",
+      "true": "analysis",
+      "pred": "reaction",
+      "conf": 0.7744072079658508
+    },
+    {
+      "text": "\u201dIn another life I would\u2019ve really liked to just do laundry and taxes with you\u201d",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.6144885420799255
+    },
+    {
+      "text": "Watched on 4k Blu Ray with my dad. His commentary was free",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7729527950286865
+    },
+    {
+      "text": "At this point its just game of thrones and avatar (blue people) in the most mediocre way. At some points I feel like this is fucking ragebait, the plot armor doesn't come thicker than this. Just as the previous movie the white people weaponizing faith against indiginous cultures, where have I heard that before?? how is he clean shaven for both movies??",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.5878205895423889
+    },
+    {
+      "text": "Boss, Aaj Hollywood mein Gothic Horror ka tamboo Robert Eggers ke bamboo pe khada hein...",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.4577881097793579
+    },
+    {
+      "text": "Mattel producing this will always be my biggest gripe with it",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7520413398742676
+    },
+    {
+      "text": "they could never make me hate you\u2026 actually kind of astonished this holds up after kind of being my everything movie for a while. How could the Daniel\u2019s possibly follow this one up and maintain the grip on what makes this heartfelt.",
+      "true": "analysis",
+      "pred": "reaction",
+      "conf": 0.7845140695571899
+    },
+    {
+      "text": "i\u2019m sure i would\u2019ve rated it higher if i actually liked horror, wasn\u2019t high, and understood what the fuck was going on genuinely couldn\u2019t tell you the plot at all, that shit was immediately wiped from my memory oops",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7172458171844482
+    }
+  ],
+  "samples": [
+    {
+      "text": "I truly have such a soft spot for films about problematic women. Cate Blanchett really goes on an odyssey with this character, and it kept me engaged until the final scene. Lots of great subtext is happening in this one.",
+      "true": "analysis",
+      "pred": "analysis",
+      "conf": 0.6370846033096313,
+      "correct": true
+    },
+    {
+      "text": "So funny yet so depressing. Really made me realize that one of my greatest fears is losing my friends",
+      "true": "reaction",
+      "pred": "reaction",
+      "conf": 0.8047696352005005,
+      "correct": true
+    },
+    {
+      "text": "I really liked this and can\u2019t stop recommending it to people. If you haven\u2019t seen this you should",
+      "true": "reaction",
+      "pred": "reaction",
+      "conf": 0.780529797077179,
+      "correct": true
+    },
+    {
+      "text": "It\u2019s like the first one but the second this time.",
+      "true": "reaction",
+      "pred": "reaction",
+      "conf": 0.5882304310798645,
+      "correct": true
+    },
+    {
+      "text": "6 stars. i felt like i was watching a documentary the entire time. everything felt so real",
+      "true": "hot_take",
+      "pred": "reaction",
+      "conf": 0.7644608616828918,
+      "correct": false
+    }
+  ],
+  "train_dist": {
+    "reaction": 101,
+    "hot_take": 48,
+    "analysis": 42
+  },
+  "test_dist": {
+    "reaction": 21,
+    "hot_take": 11,
+    "analysis": 9
+  }
+}
