@@ -130,7 +130,7 @@ and summarized in the README.
   `analysis`/`hot_take` boundary. If I can't classify its outputs cleanly, I
   tighten the definitions first.
 - **Annotation assistance (disclosed).** `TakeMeter_scraper.ipynb` uses Groq
-  (`llama-3.3-70b-versatile`) to pre-fill a **`groq_label`** column. This is a
+  (`llama-3.1-8b-instant`) to pre-fill a **`groq_label`** column. This is a
   draft only. I read every review and fill the separate **`label`** column
   myself, correcting Groq. The scraper has a leakage guard that refuses to score
   if `label` is a near-perfect copy of `groq_label` (the bug that produced a
@@ -139,3 +139,14 @@ and summarized in the README.
   examples into an LLM and ask it to surface patterns (label pair confused,
   sarcasm, short posts), then verify each pattern by re-reading the examples
   before writing it up.
+
+## Stretch features attempted
+
+- **Error-pattern analysis via cross-validation.** Rather than trust a single
+  41-example test split, I ran stratified 5-fold CV (`cv.py`). It confirmed the
+  `hot_take → reaction` failure is systematic (hot_take F1 ≈ 0.17 in every fold)
+  and that the single-split 63% was optimistic (CV mean ~55%). See README.
+- **Model comparison.** Fine-tuned DistilBERT vs BERT-base vs RoBERTa-base on the
+  same split to test whether model capacity (not data) was the limit. All three
+  failed `hot_take` identically and larger models scored lower — evidence the
+  bottleneck is the data/task. See README.

@@ -164,6 +164,38 @@ reviewer's *feelings* ("so depressing," "greatest fears") with no craft claim or
 verdict — exactly the `reaction` definition — and the model is appropriately
 confident (0.80).
 
+### Is it the model or the data? (model comparison)
+To check whether a stronger model could rescue `hot_take`, I fine-tuned three
+architectures on the **same split** with comparable settings:
+
+| Model | Test accuracy | hot_take F1 |
+|---|---|---|
+| **DistilBERT-base** (reported) | **0.634** | 0.00 |
+| BERT-base-uncased | 0.537 | 0.00 |
+| RoBERTa-base | 0.512 | 0.00 (collapsed to majority class) |
+
+All three fail `hot_take` identically, and the larger models do *worse* overall
+(they memorize the majority `reaction` class harder on only 191 examples). This
+is strong evidence that **the bottleneck is the data/task, not model capacity** —
+no architecture can learn an absence-defined boundary from ~48 examples.
+
+### How stable is the result? (5-fold cross-validation)
+A 41-example test set is small, so I ran **stratified 5-fold CV** on all 273
+examples with the same DistilBERT setup:
+
+| Metric | Mean ± std | Per-fold range |
+|---|---|---|
+| Accuracy | **0.553 ± 0.068** | 0.44 – 0.66 |
+| analysis F1 | 0.525 ± 0.144 | — |
+| hot_take F1 | **0.167 ± 0.070** | never above 0.29 |
+| reaction F1 | 0.671 ± 0.068 | — |
+
+Two takeaways: (1) the single-split 63.4% was **optimistic** — the honest
+expected accuracy is ~55%, below the 65.9% baseline; and (2) `hot_take` collapses
+in **every** fold (F1 ≈ 0.17), confirming the failure is **systematic, not an
+artifact of one unlucky split**. (CV also serves as the *error-pattern-analysis*
+stretch feature — the pattern is robust across resamples.)
+
 ### Reflection — intended vs learned
 I intended the model to learn **whether an opinion is supported by reasoning**.
 What it actually learned is a **shallower lexical proxy**: "does this text
