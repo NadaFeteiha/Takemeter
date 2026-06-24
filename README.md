@@ -263,8 +263,3 @@ Open [`TakeMeter_scraper.ipynb`](TakeMeter_scraper.ipynb), put `GROQ_API_KEY` in
 | `run_eval.py` | Local one-shot reproduction of the evaluation |
 | `groq_prompt.txt` | Exact zero-shot baseline prompt |
 | `evaluation_results.json`, `confusion_matrix.png` | Committed results |
-
-## Demo video
-> 📹 _3–5 min demo: 3–5 posts classified with label + confidence, one correct
-> prediction explained, one incorrect prediction explained, and a walkthrough of
-> this evaluation report._ — **link to be added.**
